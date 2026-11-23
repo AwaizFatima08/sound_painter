@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/audio/audio_input.dart';
 import '../../core/audio/dsp.dart';
@@ -15,9 +16,10 @@ import '../../widgets/kid_widgets.dart';
 import '../../widgets/parent_widgets.dart';
 import '../onboarding/parent_setup_view.dart';
 import '../onboarding/warmup_view.dart';
+import 'more_apps.dart';
 import 'sound_check_view.dart';
 
-const appVersion = '1.1.0';
+const appVersion = '1.1.1';
 
 /// Grown-ups only (behind the parent gate): progress, per-child settings,
 /// device settings and privacy information.
@@ -82,6 +84,7 @@ class _ParentZoneViewState extends State<ParentZoneView> with WidgetsBindingObse
         _progress(),
         _childSettings(),
         _device(),
+        _more(),
         _about(),
       ]),
     );
@@ -447,6 +450,35 @@ class _ParentZoneViewState extends State<ParentZoneView> with WidgetsBindingObse
             st.musicVolume = v;
             apply();
           }),
+      ]),
+    );
+  }
+
+  /// Rating and other HomiLabs apps. Each link leaves the app for Google Play,
+  /// which is why it lives here behind the parent gate.
+  Widget _more() {
+    Future<void> open(String package) => launchUrl(Uri.parse(playLink(package)), mode: LaunchMode.externalApplication);
+    return SectionCard(
+      title: 'Rate and more apps',
+      icon: Icons.star_rounded,
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.star_rate_rounded, color: SP.amber),
+          title: const Text('Rate this app on Google Play', style: TextStyle(fontWeight: FontWeight.w700)),
+          trailing: const Icon(Icons.open_in_new_rounded),
+          onTap: () => open(ownPackage),
+        ),
+        const SizedBox(height: 8),
+        const Text('More from HomiLabs', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+        const Text('Free, ad-free apps for children. Links open Google Play.', style: TextStyle(color: SP.muted)),
+        for (final app in moreApps)
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(app.name),
+            trailing: const Icon(Icons.open_in_new_rounded),
+            onTap: () => open(app.package),
+          ),
       ]),
     );
   }

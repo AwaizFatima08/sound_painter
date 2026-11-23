@@ -34,6 +34,7 @@ v1.0.0 (versionCode 1) is built, signed with the upload key and tested; it is re
 ## Published state (2026-09-28)
 - **Play Console:** Homilabs organisation account (homilabs.smc@gmail.com), app "Sound Painter: Color My Voice", app ID 4973461187596724215. v1.0.0 (versionCode 1) was **submitted by the owner and is under review**. The rating is Everyone / PEGI 3 / 3+; the target audience is ages 5 and under plus 6–8 (Families program).
 - **Website:** https://soundpainter.homilabs.org is live on Hostinger (its own website in hPanel, Let's Encrypt SSL). The files were uploaded by hand through the File Manager into `public_html`; Hostinger's `default.php` placeholder is still there, but `index.html` is served first. The `website` git branch (made with `git subtree split --prefix=website`) mirrors those files. Hostinger's Git deploy would need GitHub OAuth, which the owner hasn't approved.
+- **v1.1.1 (versionCode 3, 2026-11-23):** "Rate and more apps" section in the Parent Zone (behind the existing parent gate): Rate this app + More from HomiLabs (EchoSteps, SafeScape, Rhythm Workshop, Number Rocket; tagged Play links via `url_launcher`). No review prompt, no new permissions. AAB in `/mnt/storage/projects/play-uploads/2026-11-23-kids/05-soundpainter/`.
 - **Next upload:** bump `version:` in `pubspec.yaml` (e.g. `1.0.1+2`), rebuild with `flutter build appbundle --release`, and re-upload the site files if `website/` changed.
 
 ## Code map
