@@ -28,9 +28,9 @@ def shadowed_text(img, xy, text, font, fill, blur=6):
 def feature():
     src = Image.open(ROOT / "art" / "raw" / "store_feature.png").convert("RGBA")
     w, h = src.size
-    target = 1024 / 500
-    cw = int(h * target)
-    art = src.crop((w - cw, 0, w, h)).resize((1024, 500), Image.LANCZOS)
+    ch = int(w * 500 / 1024)
+    top = int(h * 0.25)  # rainbow, tree line and the pond's edge
+    art = src.crop((0, top, w, top + ch)).resize((1024, 500), Image.LANCZOS)
     # Darken the left side a little so the title reads on any screen.
     shade = Image.new("RGBA", art.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(shade)
@@ -38,6 +38,15 @@ def feature():
         a = int(120 * (1 - x / 520) ** 1.4)
         d.line([(x, 0), (x, 500)], fill=(14, 9, 38, a))
     art.alpha_composite(shade)
+    # Aria, Pip and Ollie standing on the snow, each with a soft ground shadow.
+    for name, height, cx in (("aria_happy", 170, 590), ("pip_high", 250, 745), ("ollie_idle", 200, 905)):
+        im = Image.open(ROOT / "assets" / "images" / f"{name}.webp").convert("RGBA")
+        im = im.resize((int(im.width * height / im.height), height), Image.LANCZOS)
+        foot = 478
+        shadow = Image.new("RGBA", art.size, (0, 0, 0, 0))
+        ImageDraw.Draw(shadow).ellipse((cx - im.width * 0.4, foot - 10, cx + im.width * 0.4, foot + 8), fill=(40, 50, 90, 110))
+        art.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(6)))
+        art.alpha_composite(im, (int(cx - im.width / 2), foot - height))
     shadowed_text(art, (44, 130), "Sound Painter", ImageFont.truetype(BOLD, 70), CREAM)
     shadowed_text(art, (48, 222), "Color the World", ImageFont.truetype(BOLD, 42), TEAL)
     shadowed_text(art, (48, 270), "with Your Voice!", ImageFont.truetype(BOLD, 42), TEAL)

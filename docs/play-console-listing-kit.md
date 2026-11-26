@@ -64,7 +64,7 @@ Private and free
 Sound Painter is an educational game. It is not a therapy or medical tool.
 ```
 
-**AI asset declaration** (since 1.1.0): labelled as created or edited using AI: icon, feature graphic and all screenshots (the art comes from Gemini).
+**AI asset declaration** (since 1.1.0): labelled as created or edited using AI: icon, feature graphic and all screenshots (since 1.2.0 the art comes from Z-Image on homidev; before that Gemini).
 
 **App category**: Education
 **Tags** (pick from Play's list): Educational · Kids · Music (or Art & Design)

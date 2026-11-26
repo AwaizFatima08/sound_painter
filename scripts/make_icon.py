@@ -5,6 +5,7 @@ Pip (joyful pose) over glowing rainbow ribbons on a deep purple gradient.
 Writes:
   store-assets/icon-512.png                     Play Store icon (full bleed)
   art/icon/foreground.png, art/icon/background.png   layers for Android adaptive icons
+  android/app/src/main/res/mipmap-*/ic_launcher*.png  launcher icons at every density
 """
 import math
 import pathlib
@@ -75,6 +76,13 @@ def main():
     fg = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     place_center(fg, pip(int(S * 0.5)), S * 0.5)
     fg.save(art / "foreground.png")
+
+    res = ROOT / "android" / "app" / "src" / "main" / "res"
+    for dpi, k in {"mdpi": 1, "hdpi": 1.5, "xhdpi": 2, "xxhdpi": 3, "xxxhdpi": 4}.items():
+        layer = int(108 * k)
+        bg.convert("RGB").resize((layer, layer), Image.LANCZOS).save(res / f"mipmap-{dpi}" / "ic_launcher_background.png")
+        fg.resize((layer, layer), Image.LANCZOS).save(res / f"mipmap-{dpi}" / "ic_launcher_foreground.png")
+        icon.convert("RGB").resize((int(48 * k), int(48 * k)), Image.LANCZOS).save(res / f"mipmap-{dpi}" / "ic_launcher.png")
     print("icon written")
 
 
