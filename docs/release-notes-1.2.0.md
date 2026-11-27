@@ -1,6 +1,6 @@
 # Sound Painter 1.2.0 (versionCode 4)
 
-Includes the 1.1.1 changes (versionCode 3 was never uploaded).
+Replaces 1.1.1 (versionCode 3), which was still in Play review on 27 Nov 2026, so it repeats the 1.1.1 note.
 
 ## Play Console "What's new" (en-US)
 
